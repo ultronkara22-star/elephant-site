@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ürün Yönetimi</title>
+<style>
+/* VOICE: sakin, büyük, tek bakışta anlaşılır; teknik bilgisi olmayan bir esnaf için
+   IDEA: tezgâhtaki fiyat defteri: her satır bir ürün, fiyatı satırın üstünde yazılır
+   PICTURE: ürün listesinin kendisi; fiyat kutuları doğrudan satırda
+   COLOUR and TYPE: vitrinle aynı mavi #1f4fd6, sarı vurgu, sistem yazı tipi (CDN yok)
+   LAYOUT: üstte büyük eylem düğmeleri, altında süzgeç ve liste; telefonda tek sütun */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10172e);--card:light-dark(#f4f6fb,#1a2340);--ink:light-dark(#141a2e,#eef1fa);--mut:light-dark(#5b6480,#a6aecb);--blue:#1f4fd6;--yel:#ffc53d;--cor:#e5483d;--ok:#1d8a4e;--line:light-dark(#e2e6f0,#2a3558)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+h1,h2{margin:0;line-height:1.1;font-weight:800;text-wrap:balance}
+h1{font-size:clamp(26px,4vw,36px)}h2{font-size:22px}
+a{color:var(--blue)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(4vw,14px)}
+header{background:var(--blue);color:#fff;padding:18px 0 22px}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+header a{color:#fff;font-weight:600;text-decoration:none;border:2px solid #ffffff80;border-radius:10px;padding:8px 14px}
+header p{margin:4px 0 0;opacity:.85}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 14px}
+.btn{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--card);padding:10px 18px;font-weight:700;cursor:pointer}
+.btn.big{font-size:18px;padding:12px 22px}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.yel{background:var(--yel);border-color:var(--yel);color:#141a2e}
+.btn.red{background:var(--cor);border-color:var(--cor);color:#fff}
+.btn.sm{min-height:40px;padding:6px 12px;font-weight:600}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{border:2px solid var(--line);background:none;border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.chip b{font-variant-numeric:tabular-nums}
+.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filt{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:10px;margin-bottom:14px}
+.filt input,.filt select,.f input,.f select,.f textarea{width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}
+.note{background:light-dark(#fff6dc,#3a3214);border-radius:12px;padding:12px 16px;margin:0 0 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.note.hide,.hide{display:none!important}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) 130px 92px auto;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px 12px}
+.row.off{opacity:.55}
+.th{width:64px;height:64px;border-radius:10px;object-fit:cover;background:var(--line);display:grid;place-items:center;font-weight:800;color:var(--mut);font-size:22px;overflow:hidden}
+.th img{width:100%;height:100%;object-fit:cover}
+.nm{font-weight:700;line-height:1.25}
+.sub{color:var(--mut);font-size:14px}
+.pr label{display:block;font-size:13px;color:var(--mut)}
+.pr input{width:100%;min-height:44px;border:2px solid var(--line);border-radius:10px;padding:6px 10px;text-align:right;font-variant-numeric:tabular-nums;background:var(--bg)}
+.pr input.empty{border-color:var(--yel)}
+.sw{display:flex;flex-direction:column;align-items:center;font-size:13px;color:var(--mut);gap:2px;cursor:pointer}
+.sw input{appearance:none;width:52px;height:30px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;margin:0}
+.sw input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:var(--ok)}.sw input:checked::after{left:25px}
+.ra{display:flex;gap:6px}
+.more{display:block;margin:16px auto 40px}
+.empty-st{text-align:center;padding:40px 10px;color:var(--mut)}
+dialog{border:0;border-radius:18px;padding:0;width:min(640px,94vw);max-height:92vh;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0006}
+dialog::backdrop{background:#0a0f2299}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:2px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:1}
+.db{padding:16px 20px;display:grid;gap:12px}
+.df{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;padding:14px 20px;border-top:2px solid var(--line);position:sticky;bottom:0;background:var(--bg)}
+.f label{display:block;font-weight:700;margin-bottom:4px}
+.f small{color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.photo{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.photo .th{width:110px;height:110px}
+.drop{border:3px dashed var(--line);border-radius:16px;padding:28px 16px;text-align:center;cursor:pointer}
+.drop.over{border-color:var(--blue);background:var(--card)}
+.sum{display:flex;flex-wrap:wrap;gap:8px}
+.sum span{background:var(--card);border-radius:10px;padding:8px 12px}
+.err{color:var(--cor);font-size:14px;max-height:120px;overflow:auto}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;white-space:nowrap}
+textarea.out{width:100%;min-height:160px;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:center;max-width:92vw;z-index:9}
+#toast button{background:var(--yel);color:#141a2e;border:0;border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}
+@media(max-width:700px){
+ .row{grid-template-columns:56px minmax(0,1fr) auto;grid-template-areas:"t n n" "p p s" "a a a"}
+ .row .th{grid-area:t;width:56px;height:56px}.row .nm-w{grid-area:n}.row .pr{grid-area:p}.row .sw{grid-area:s}.row .ra{grid-area:a;justify-content:flex-end}
+ .filt,.two{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div><h1>Ürün Yönetimi</h1><p>Ürün ekleyin, fiyat yazın, satıştan kaldırın.</p></div>
+ <a href="index.html">← Mağazaya dön</a>
+</div></header>
+<main class="wrap">
+ <div class="acts">
+  <button class="btn big pri" id="bNew">+ Yeni ürün ekle</button>
+  <button class="btn big yel" id="bImp">Excel'den yükle</button>
+  <button class="btn big" id="bExp">Dışa aktar / Yayınla</button>
+ </div>
+ <div class="note hide" id="dirty"><span id="dirtyTx"></span><button class="btn sm" id="bExp2">Yayınlamak için dışa aktar</button></div>
+ <div class="stats" id="stats"></div>
+ <div class="filt">
+  <input id="q" type="search" placeholder="Ürün adı ya da kod ara…" aria-label="Ara">
+  <select id="cat" aria-label="Kategori"></select>
+ </div>
+ <div class="list" id="list"><div class="empty-st">Yükleniyor…</div></div>
+ <button class="btn more hide" id="bMore">Daha fazla göster</button>
+</main>
+
+<dialog id="dEd"><form method="dialog" id="fEd">
+ <div class="dh"><h2 id="edT">Yeni ürün</h2><button class="btn sm" value="x" type="button" data-close>Kapat</button></div>
+ <div class="db">
+  <div class="f"><label for="eAd">Ürün adı *</label><input id="eAd" required placeholder='ör. Контейнер "Стар" 2,5 л'></div>
+  <div class="two">
+   <div class="f"><label for="eFi">Fiyat (₽)</label><input id="eFi" inputmode="decimal" placeholder="boşsa: fiyat sorunuz"></div>
+   <div class="f"><label for="eIn">İndirimli fiyat (₽)</label><input id="eIn" inputmode="decimal" placeholder="isteğe bağlı"></div>
+  </div>
+  <div class="two">
+   <div class="f"><label for="eKa">Kategori</label><input id="eKa" list="kats" placeholder="ör. Кухня"><datalist id="kats"></datalist></div>
+   <div class="f"><label for="eKo">Kod</label><input id="eKo" placeholder="boşsa otomatik"></div>
+  </div>
+  <div class="two">
+   <div class="f"><label for="eSt">Stok</label><input id="eSt" inputmode="numeric" placeholder="boşsa: var"></div>
+   <div class="f"><label for="eBi">Birim</label><input id="eBi" list="birs" placeholder="шт."><datalist id="birs"><option>шт.</option><option>набор</option><option>упак.</option><option>кг</option><option>м</option></datalist></div>
+  </div>
+  <div class="f"><label for="eAc">Açıklama</label><textarea id="eAc" rows="2"></textarea></div>
+  <div class="f"><label>Fotoğraf</label>
+   <div class="photo"><div class="th" id="ePv">?</div>
+    <div><input type="file" id="eFoto" accept="image/*" class="hide"><button class="btn sm" type="button" id="bFoto">Fotoğraf seç</button> <button class="btn sm" type="button" id="bFotoX">Kaldır</button><br><small>Telefonda kamerayla da çekebilirsiniz. Otomatik küçültülür.</small></div>
+   </div></div>
+  <label class="sw" style="flex-direction:row;gap:10px;font-size:16px;color:inherit"><input type="checkbox" id="eAk" checked> Satışta (sitede görünsün)</label>
+ </div>
+ <div class="df"><button class="btn red hide" type="button" id="bDel">Sil</button><button class="btn" type="button" data-close>Vazgeç</button><button class="btn pri" type="submit">Kaydet</button></div>
+</form></dialog>
+
+<dialog id="dImp">
+ <div class="dh"><h2>Excel'den toplu yükle</h2><button class="btn sm" type="button" data-close>Kapat</button></div>
+ <div class="db">
+  <div class="drop" id="drop" tabindex="0"><b>Excel dosyasını buraya bırakın ya da tıklayıp seçin</b><br><span class="sub">.xlsx, .csv ya da urunler.json</span><input type="file" id="iFile" accept=".xlsx,.csv,.txt,.json" class="hide"></div>
+  <div id="iRes" class="hide">
+   <div class="sum" id="iSum"></div>
+   <div class="err" id="iErr"></div>
+   <div class="scroll"><table id="iTab"></table></div>
+   <div class="f"><label><input type="radio" name="mode" value="merge" checked> Ekle ve güncelle <small>(önerilen: aynı kodlu ürün güncellenir, boş hücreler eski bilgiyi silmez)</small></label>
+   <label><input type="radio" name="mode" value="replace"> Tüm listeyi bu dosyayla değiştir <small>(dosyada olmayan ürünler silinir)</small></label></div>
+  </div>
+ </div>
+ <div class="df"><button class="btn" type="button" data-close>Vazgeç</button><button class="btn pri" type="button" id="bApply" disabled>Ürünleri aktar</button></div>
+</dialog>
+
+<dialog id="dExp">
+ <div class="dh"><h2>Dışa aktar / Yayınla</h2><button class="btn sm" type="button" data-close>Kapat</button></div>
+ <div class="db">
+  <p style="margin:0">Yaptığınız değişiklikler şu an <b>bu tarayıcıda</b> kayıtlı ve vitrinde burada görünüyor. Müşterilerin de görmesi için <b>urunler.json</b> dosyasını sitenin klasörüne koymak gerekir.</p>
+  <div class="acts" style="margin:0">
+   <button class="btn pri" id="xJson">urunler.json indir</button>
+   <button class="btn" id="xCsv">Excel (CSV) indir</button>
+   <button class="btn" id="xCopy">Kopyala</button>
+  </div>
+  <small class="sub" id="xMsg">İndirme çalışmazsa "Kopyala"ya basın ve metni gönderin.</small>
+  <textarea class="out" id="xOut" readonly></textarea>
+  <hr style="border:0;border-top:2px solid var(--line);width:100%">
+  <button class="btn red sm" id="xReset" style="justify-self:start">Bu tarayıcıdaki değişiklikleri sil, yayındaki listeye dön</button>
+ </div>
+</dialog>
+
+<div id="toast" class="hide"><span id="tTx"></span><button id="tUndo" class="hide">Geri al</button></div>
+
+<script>
+{
+const KEY="elephant_urunler", PAGE=60;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let P=[], shown=PAGE, filt="all", undoFn=null, tT=null, editIx=-1, editImg="", pending=null;
+
+/* ---------- veri ---------- */
+const num=v=>{
+ if(v===null||v===undefined) return null;
+ if(typeof v==="number") return isFinite(v)?v:null;
+ let s=String(v).replace(/[₽рубRUBTLtl₺\s ]/gi,"").trim();
+ if(!s) return null;
+ const c=s.lastIndexOf(","), d=s.lastIndexOf(".");
+ if(c>-1&&d>-1){ s= c>d ? s.replace(/\./g,"").replace(",",".") : s.replace(/,/g,""); }
+ else if(c>-1){ s=s.replace(/,/g,"."); if((s.match(/\./g)||[]).length>1) s=s.replace(/\.(?=.*\.)/g,""); }
+ else if(/^\d{1,3}(\.\d{3})+$/.test(s)) s=s.replace(/\./g,"");
+ const n=parseFloat(s); return isFinite(n)?n:null;
+};
+const yes=v=>{ if(v===true||v===false) return v; const s=String(v??"").trim().toLowerCase();
+ if(!s) return null; return !/^(hay[ıi]r|h|no|n|нет|0|false|yok|pasif)$/.test(s); };
+const norm=o=>{
+ const st=o.stok===""||o.stok==null?null:num(o.stok);
+ let ak=o.aktif; if(ak==null&&o.stokta!=null) ak=o.stokta; ak=yes(ak);
+ return {kod:String(o.kod??o.id??"").trim(),ad:String(o.ad??"").trim(),kategori:String(o.kategori??"").trim(),
+  fiyat:num(o.fiyat),indirimli_fiyat:num(o.indirimli_fiyat),stok:st,birim:String(o.birim||"шт.").trim(),
+  aciklama:String(o.aciklama??"").trim(),resim:String(o.resim??""),aktif:ak===null?true:ak};
+};
+function save(){
+ try{ localStorage.setItem(KEY,JSON.stringify(P)); localStorage.setItem(KEY+"_degisti","1"); }
+ catch(e){ toast("Kaydedilemedi: tarayıcı hafızası doldu. Fotoğrafları azaltın ya da dışa aktarıp yayınlayın."); return false; }
+ render(); return true;
+}
+function newKod(){ let m=0; for(const p of P){const n=parseInt(String(p.kod).replace(/\D/g,""),10); if(p.kod.startsWith("Y")&&n>m)m=n;} return "Y"+String(m+1).padStart(3,"0"); }
+async function load(){
+ let d=null;
+ try{ d=JSON.parse(localStorage.getItem(KEY)); }catch(e){}
+ if(!Array.isArray(d)){
+  for(const f of ["urunler.json","products.json"]){
+   try{ const r=await fetch(f,{cache:"no-store"}); if(r.ok){ d=await r.json(); break; } }catch(e){}
+  }
+ }
+ P=(Array.isArray(d)?d:[]).map(norm).filter(p=>p.ad);
+ render();
+}
+
+/* ---------- liste ---------- */
+const money=v=>v==null?"":v.toLocaleString("ru-RU",{maximumFractionDigits:2});
+function cats(){ return [...new Set(P.map(p=>p.kategori).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ru")); }
+function visible(){
+ const q=$("q").value.trim().toLowerCase(), c=$("cat").value;
+ return P.map((p,i)=>[p,i]).filter(([p])=>
+  (!c||p.kategori===c) && (!q||(p.ad+" "+p.kod).toLowerCase().includes(q)) &&
+  (filt==="all"||(filt==="on"&&p.aktif)||(filt==="off"&&!p.aktif)||(filt==="nop"&&p.fiyat==null)||(filt==="noi"&&!p.resim)));
+}
+function render(){
+ const cs=cats(), cv=$("cat").value;
+ $("cat").innerHTML='<option value="">Tüm kategoriler</option>'+cs.map(c=>`<option${c===cv?" selected":""}>${esc(c)}</option>`).join("");
+ $("kats").innerHTML=cs.map(c=>`<option>${esc(c)}</option>`).join("");
+ const n={all:P.length,on:P.filter(p=>p.aktif).length,off:P.filter(p=>!p.aktif).length,nop:P.filter(p=>p.fiyat==null).length,noi:P.filter(p=>!p.resim).length};
+ const L={all:"Tümü",on:"Satışta",off:"Satışta değil",nop:"Fiyatı yok",noi:"Fotoğrafı yok"};
+ $("stats").innerHTML=Object.keys(L).map(k=>`<button class="chip${filt===k?" on":""}" data-f="${k}">${L[k]} <b>${n[k]}</b></button>`).join("");
+ let ch=false; try{ch=localStorage.getItem(KEY+"_degisti")==="1"}catch(e){}
+ $("dirty").classList.toggle("hide",!ch);
+ $("dirtyTx").textContent="Değişiklikler bu bilgisayarda kayıtlı. Müşterilerin görmesi için yayınlayın.";
+ const v=visible();
+ if(!v.length){ $("list").innerHTML=`<div class="empty-st">${P.length?"Aramaya uyan ürün yok.":"Henüz ürün yok. “+ Yeni ürün ekle” ya da “Excel'den yükle” ile başlayın."}</div>`; $("bMore").classList.add("hide"); return; }
+ $("list").innerHTML=v.slice(0,shown).map(([p,i])=>`<div class="row${p.aktif?"":" off"}" data-i="${i}">
+  <div class="th">${p.resim?`<img alt="" loading="lazy" src="${esc(p.resim)}">`:esc((p.ad[0]||"?").toUpperCase())}</div>
+  <div class="nm-w"><div class="nm">${esc(p.ad)}</div><div class="sub">${esc(p.kod)}${p.kategori?" · "+esc(p.kategori):""}${p.stok!=null?" · stok "+esc(p.stok):""}${p.indirimli_fiyat!=null?" · indirimli "+esc(money(p.indirimli_fiyat))+" ₽":""}</div></div>
+  <div class="pr"><label for="pr${i}">Fiyat ₽</label><input id="pr${i}" class="pin${p.fiyat==null?" empty":""}" inputmode="decimal" value="${esc(money(p.fiyat))}" placeholder="yazın"></div>
+  <label class="sw"><input type="checkbox" class="ak"${p.aktif?" checked":""}>${p.aktif?"Satışta":"Kapalı"}</label>
+  <div class="ra"><button class="btn sm ed">Düzenle</button><button class="btn sm dl" aria-label="Sil">Sil</button></div></div>`).join("");
+ $("bMore").classList.toggle("hide",v.length<=shown);
+ $("bMore").textContent=`Daha fazla göster (${v.length-shown} ürün daha)`;
+}
+$("list").addEventListener("change",e=>{
+ const r=e.target.closest(".row"); if(!r) return; const i=+r.dataset.i;
+ if(e.target.classList.contains("pin")){ const v=e.target.value.trim(); const n=num(v);
+  if(v&&n==null){ toast("Fiyat sadece sayı olmalı, ör. 349 ya da 349,90"); e.target.value=money(P[i].fiyat); return; }
+  P[i].fiyat=n; save(); toast(`Fiyat kaydedildi: ${P[i].ad}`); }
+ if(e.target.classList.contains("ak")){ P[i].aktif=e.target.checked; save(); }
+});
+$("list").addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.classList.contains("pin")){ e.target.blur(); const nx=e.target.closest(".row").nextElementSibling?.querySelector(".pin"); nx&&nx.focus(); }});
+$("list").addEventListener("click",e=>{
+ const r=e.target.closest(".row"); if(!r) return; const i=+r.dataset.i;
+ if(e.target.classList.contains("ed")) openEd(i);
+ if(e.target.classList.contains("dl")) del(i);
+});
+function del(i){ const p=P[i]; P.splice(i,1); save(); toast(`Silindi: ${p.ad}`,()=>{P.splice(i,0,p); save();}); }
+$("stats").addEventListener("click",e=>{const b=e.target.closest("[data-f]"); if(b){filt=b.dataset.f; shown=PAGE; render();}});
+$("q").addEventListener("input",()=>{shown=PAGE;render();});
+$("cat").addEventListener("change",()=>{shown=PAGE;render();});
+$("bMore").addEventListener("click",()=>{shown+=PAGE;render();});
+
+function toast(t,undo){
+ $("tTx").textContent=t; undoFn=undo||null; $("tUndo").classList.toggle("hide",!undo); $("toast").classList.remove("hide");
+ clearTimeout(tT); tT=setTimeout(()=>$("toast").classList.add("hide"),undo?7000:3000);
+}
+$("tUndo").addEventListener("click",()=>{ if(undoFn){undoFn(); undoFn=null;} $("toast").classList.add("hide"); });
+document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
+
+/* ---------- düzenleme ---------- */
+function openEd(i){
+ editIx=i; const p=i<0?norm({}):P[i];
+ $("edT").textContent=i<0?"Yeni ürün":"Ürünü düzenle";
+ $("eAd").value=p.ad; $("eFi").value=money(p.fiyat); $("eIn").value=money(p.indirimli_fiyat);
+ $("eKa").value=p.kategori||($("cat").value||""); $("eKo").value=p.kod; $("eSt").value=p.stok??"";
+ $("eBi").value=p.birim; $("eAc").value=p.aciklama; $("eAk").checked=p.aktif; editImg=p.resim; pv();
+ $("bDel").classList.toggle("hide",i<0); $("dEd").showModal(); $("eAd").focus();
+}
+function pv(){ $("ePv").innerHTML=editImg?`<img alt="" src="${esc(editImg)}">`:"?"; }
+$("bNew").addEventListener("click",()=>openEd(-1));
+$("bFoto").addEventListener("click",()=>$("eFoto").click());
+$("bFotoX").addEventListener("click",()=>{editImg="";pv();});
+$("eFoto").addEventListener("change",async e=>{
+ const f=e.target.files[0]; if(!f) return;
+ try{ editImg=await shrink(f); pv(); }catch(err){ toast("Bu fotoğraf açılamadı. JPEG ya da PNG deneyin."); }
+ e.target.value="";
+});
+function shrink(file){ return new Promise((ok,no)=>{
+ const u=URL.createObjectURL(file), im=new Image();
+ im.onload=()=>{ const M=640, s=Math.min(1,M/Math.max(im.width,im.height)); const c=document.createElement("canvas");
+  c.width=Math.round(im.width*s); c.height=Math.round(im.height*s); const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height);
+  x.drawImage(im,0,0,c.width,c.height); URL.revokeObjectURL(u); ok(c.toDataURL("image/jpeg",.72)); };
+ im.onerror=()=>{URL.revokeObjectURL(u); no();}; im.src=u; }); }
+$("fEd").addEventListener("submit",e=>{
+ e.preventDefault();
+ const fi=$("eFi").value.trim(), ind=$("eIn").value.trim(), st=$("eSt").value.trim();
+ if(fi&&num(fi)==null){ toast("Fiyat sadece sayı olmalı"); $("eFi").focus(); return; }
+ let kod=$("eKo").value.trim();
+ if(kod&&P.some((p,j)=>p.kod===kod&&j!==editIx)){ toast(`“${kod}” kodu başka bir üründe var. Farklı kod yazın ya da boş bırakın.`); $("eKo").focus(); return; }
+ const p=norm({kod:kod||newKod(),ad:$("eAd").value,kategori:$("eKa").value,fiyat:fi,indirimli_fiyat:ind,stok:st,
+  birim:$("eBi").value,aciklama:$("eAc").value,resim:editImg,aktif:$("eAk").checked});
+ if(editIx<0) P.unshift(p); else P[editIx]=p;
+ if(save()){ $("dEd").close(); toast(editIx<0?`Eklendi: ${p.ad}`:`Kaydedildi: ${p.ad}`); }
+});
+$("bDel").addEventListener("click",()=>{ const i=editIx; $("dEd").close(); del(i); });
+
+/* ---------- içe aktarma ---------- */
+const keyOf=h=>String(h??"").toLocaleLowerCase("tr").replace(/[çğıöşü]/g,c=>"cgiosu"["çğıöşü".indexOf(c)]).replace(/\(.*?\)/g,"").replace(/[^a-zа-яё0-9]/g,"");
+const MAP={kod:["kod","id","urunkodu","stokkodu","artikul","артикул","код","sku","barkod"],ad:["urunadi","ad","adi","urun","isim","name","наименование","название","товар"],
+ kategori:["kategori","grup","reyon","категория","раздел","category"],fiyat:["fiyat","satisfiyati","price","цена","tutar"],
+ indirimli_fiyat:["indirimlifiyat","indirim","скидка","ценасоскидкой","saleprice"],stok:["stok","stokadedi","остаток","количество","stock"],
+ birim:["birim","ед","единица","unit"],aciklama:["aciklama","detay","описание","description"],resim:["resim","foto","fotograf","gorsel","image","фото"],
+ aktif:["satista","aktif","stokta","durum","active","вналичии"]};
+function mapHead(h){ const m={}; h.forEach((c,ix)=>{ const k=keyOf(c); for(const f in MAP) if(!(f in m)&&MAP[f].includes(k)) m[f]=ix; }); return m; }
+async function readFile(f){
+ const name=f.name.toLowerCase(), buf=await f.arrayBuffer();
+ if(name.endsWith(".json")) return {json:JSON.parse(new TextDecoder().decode(buf))};
+ if(name.endsWith(".xlsx")||new Uint8Array(buf)[0]===0x50) return {rows:await xlsx(buf)};
+ let t; try{ t=new TextDecoder("utf-8",{fatal:true}).decode(buf); }catch(e){ t=new TextDecoder("windows-1251").decode(buf); }
+ return {rows:csv(t.replace(/^﻿/,""))};
+}
+function csv(t){
+ const first=t.split(/\r?\n/)[0]; const d=[";","\t",","].sort((a,b)=>first.split(b).length-first.split(a).length)[0];
+ const out=[]; let row=[], cur="", q=false;
+ for(let i=0;i<t.length;i++){ const ch=t[i];
+  if(q){ if(ch==='"'){ if(t[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=ch; }
+  else if(ch==='"') q=true; else if(ch===d){row.push(cur);cur="";}
+  else if(ch==="\n"||ch==="\r"){ if(ch==="\r"&&t[i+1]==="\n") i++; row.push(cur); out.push(row); row=[]; cur=""; }
+  else cur+=ch; }
+ if(cur||row.length){row.push(cur); out.push(row);}
+ return out;
+}
+async function unzip(buf){
+ const u=new Uint8Array(buf), v=new DataView(buf), files={};
+ let e=u.length-22; while(e>=0&&v.getUint32(e,true)!==0x06054b50) e--; if(e<0) throw "zip";
+ let p=v.getUint32(e+16,true); const n=v.getUint16(e+10,true);
+ for(let k=0;k<n;k++){
+  const meth=v.getUint16(p+10,true), cs=v.getUint32(p+20,true), nl=v.getUint16(p+28,true), xl=v.getUint16(p+30,true), cl=v.getUint16(p+32,true), lo=v.getUint32(p+42,true);
+  const name=new TextDecoder().decode(u.subarray(p+46,p+46+nl));
+  files[name]={meth,cs,lo}; p+=46+nl+xl+cl; }
+ return async name=>{ const f=files[name]; if(!f) return null;
+  const s=f.lo+30+v.getUint16(f.lo+26,true)+v.getUint16(f.lo+28,true), data=u.subarray(s,s+f.cs);
+  if(f.meth===0) return new TextDecoder().decode(data);
+  const ds=new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return await new Response(ds).text(); };
+}
+async function xlsx(buf){
+ if(typeof DecompressionStream==="undefined") throw new Error("eski");
+ const get=await unzip(buf), X=s=>new DOMParser().parseFromString(s,"application/xml"), T=(d,t)=>[...d.getElementsByTagNameNS("*",t)];
+ let path="xl/worksheets/sheet1.xml";
+ try{ const wb=X(await get("xl/workbook.xml")), rid=T(wb,"sheet")[0].getAttribute("r:id")||T(wb,"sheet")[0].getAttributeNS("http://schemas.openxmlformats.org/officeDocument/2006/relationships","id");
+  const rel=T(X(await get("xl/_rels/workbook.xml.rels")),"Relationship").find(r=>r.getAttribute("Id")===rid);
+  if(rel){ const tg=rel.getAttribute("Target"); path=tg.startsWith("/")?tg.slice(1):"xl/"+tg; } }catch(e){}
+ const ssx=await get("xl/sharedStrings.xml"), ss=ssx?T(X(ssx),"si").map(si=>T(si,"t").map(t=>t.textContent).join("")):[];
+ const sh=X(await get(path)), rows=[];
+ for(const r of T(sh,"row")){ const ri=+r.getAttribute("r")-1||rows.length, row=[];
+  for(const c of T(r,"c")){ const ref=c.getAttribute("r")||""; let col=0; for(const ch of ref.replace(/\d/g,"")) col=col*26+ch.charCodeAt(0)-64; col=col?col-1:row.length;
+   const t=c.getAttribute("t"), vv=T(c,"v")[0]?.textContent; let val;
+   if(t==="s") val=ss[+vv]; else if(t==="inlineStr") val=T(c,"t").map(x=>x.textContent).join(""); else if(t==="b") val=vv==="1"; else if(t==="str") val=vv; else val=vv==null?"":Number(vv);
+   row[col]=val; }
+  rows[ri]=row; }
+ return Array.from(rows,r=>Array.from(r||[],x=>x??""));
+}
+function fromRows(rows){
+ const hi=rows.findIndex(r=>r&&r.some(c=>String(c).trim())); if(hi<0) return {items:[],errs:["Dosya boş görünüyor."]};
+ const m=mapHead(rows[hi]), errs=[], items=[];
+ if(!("ad" in m)) return {items:[],errs:["“Ürün Adı” sütunu bulunamadı. Şablondaki başlıkları kullanın."]};
+ rows.slice(hi+1).forEach((r,k)=>{ if(!r||!r.some(c=>String(c).trim())) return;
+  const o={}; for(const f in m){ const v=r[m[f]]; o[f]=typeof v==="string"?v.trim():v; }
+  const line=hi+k+2;
+  if(!o.ad){ errs.push(`${line}. satır: ürün adı boş, atlandı.`); return; }
+  if(o.fiyat!==undefined&&o.fiyat!==""&&num(o.fiyat)==null) errs.push(`${line}. satır: fiyat “${o.fiyat}” sayı değil, boş bırakıldı.`);
+  if(o.resim&&/^https?:/i.test(o.resim)) {}
+  if(typeof o.kod==="number") o.kod=String(o.kod);
+  items.push({raw:o}); });
+ return {items,errs};
+}
+async function handle(f){
+ $("iRes").classList.add("hide"); $("bApply").disabled=true;
+ try{
+  const r=await readFile(f); let items, errs=[];
+  if(r.json){ items=(Array.isArray(r.json)?r.json:[]).map(o=>({raw:o,full:true})); }
+  else ({items,errs}=fromRows(r.rows));
+  const byK=new Map(P.map(p=>[p.kod,p])); let nw=0, up=0;
+  items.forEach(it=>{ (it.raw.kod&&byK.has(String(it.raw.kod).trim()))?up++:nw++; });
+  pending=items;
+  $("iSum").innerHTML=`<span><b>${items.length}</b> ürün okundu</span><span><b>${nw}</b> yeni</span><span><b>${up}</b> güncellenecek</span>${errs.length?`<span><b>${errs.length}</b> uyarı</span>`:""}`;
+  $("iErr").innerHTML=errs.slice(0,30).map(esc).join("<br>");
+  const pr=items.slice(0,8).map(it=>norm(it.raw));
+  $("iTab").innerHTML="<tr><th>Kod</th><th>Ürün adı</th><th>Kategori</th><th>Fiyat</th><th>Satışta</th></tr>"+pr.map(p=>`<tr><td>${esc(p.kod)}</td><td>${esc(p.ad)}</td><td>${esc(p.kategori)}</td><td>${p.fiyat==null?"—":esc(money(p.fiyat))}</td><td>${p.aktif?"Evet":"Hayır"}</td></tr>`).join("")+(items.length>8?`<tr><td colspan="5">… ve ${items.length-8} ürün daha</td></tr>`:"");
+  $("iRes").classList.remove("hide"); $("bApply").disabled=!items.length;
+ }catch(err){
+  $("iSum").innerHTML=""; $("iTab").innerHTML="";
+  $("iErr").textContent=String(err&&err.message)==="eski"?"Bu tarayıcı .xlsx okuyamıyor. Excel'de Dosya → Farklı Kaydet → CSV seçip onu yükleyin.":"Dosya okunamadı. Şablondaki gibi bir .xlsx ya da .csv dosyası seçin.";
+  $("iRes").classList.remove("hide");
+ }
+}
+$("bImp").addEventListener("click",()=>{ $("iRes").classList.add("hide"); $("bApply").disabled=true; $("dImp").showModal(); });
+$("drop").addEventListener("click",()=>$("iFile").click());
+$("drop").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();$("iFile").click();} });
+$("iFile").addEventListener("change",e=>{ if(e.target.files[0]) handle(e.target.files[0]); e.target.value=""; });
+["dragover","dragenter"].forEach(t=>$("drop").addEventListener(t,e=>{e.preventDefault();$("drop").classList.add("over");}));
+["dragleave","drop"].forEach(t=>$("drop").addEventListener(t,()=>$("drop").classList.remove("over")));
+$("drop").addEventListener("drop",e=>{ e.preventDefault(); const f=e.dataTransfer.files[0]; if(f) handle(f); });
+$("bApply").addEventListener("click",()=>{
+ if(!pending) return; const before=P.slice(), mode=document.querySelector("[name=mode]:checked").value;
+ if(mode==="replace") P=pending.map(it=>norm(it.raw)).map(p=>(p.kod||(p.kod=""),p));
+ else { const byK=new Map(P.map((p,i)=>[p.kod,i]));
+  for(const it of pending){ const raw=it.raw, k=String(raw.kod??raw.id??"").trim();
+   if(k&&byK.has(k)){ const cur=P[byK.get(k)], nx=norm(raw);
+    for(const f in nx){ const rv=raw[f]??(f==="aktif"?raw.stokta:undefined); if(rv===undefined||rv===""||rv===null) continue; cur[f]=nx[f]; } }
+   else { const p=norm(raw); P.push(p); if(p.kod) byK.set(p.kod,P.length-1); } } }
+ const used=new Set(); for(const p of P){ if(!p.kod||used.has(p.kod)) p.kod=newKod(); used.add(p.kod); }
+ if(save()){ $("dImp").close(); toast(`${pending.length} ürün aktarıldı`,()=>{P=before; save();}); pending=null; }
+ else P=before;
+});
+
+/* ---------- dışa aktarma ---------- */
+const toCsv=()=>{ const H=["Kod","Ürün Adı","Kategori","Fiyat (₽)","İndirimli Fiyat (₽)","Stok","Birim","Açıklama","Resim","Satışta"];
+ const c=v=>{ v=v==null?"":String(v); return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+ const f=v=>v==null?"":String(v).replace(".",",");
+ return "﻿"+[H.join(";")].concat(P.map(p=>[p.kod,p.ad,p.kategori,f(p.fiyat),f(p.indirimli_fiyat),p.stok??"",p.birim,p.aciklama,p.resim.startsWith("data:")?"":p.resim,p.aktif?"Evet":"Hayır"].map(c).join(";"))).join("\r\n"); };
+const toJson=()=>JSON.stringify(P,null,1);
+function dl(name,text,type){
+ try{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  $("xMsg").textContent=`${name} indirildi (indirme klasörüne bakın). Görmediyseniz “Kopyala”ya basın.`; }
+ catch(e){ $("xMsg").textContent="İndirme bu sayfada kapalı. “Kopyala”ya basın."; }
+}
+function openExp(){ $("xOut").value=toJson(); $("dExp").showModal(); }
+$("bExp").addEventListener("click",openExp); $("bExp2").addEventListener("click",openExp);
+$("xJson").addEventListener("click",()=>{ $("xOut").value=toJson(); dl("urunler.json",toJson(),"application/json"); });
+$("xCsv").addEventListener("click",()=>{ $("xOut").value=toCsv(); dl("urunler.csv",toCsv(),"text/csv"); });
+$("xCopy").addEventListener("click",async()=>{ try{ await navigator.clipboard.writeText($("xOut").value); $("xMsg").textContent="Kopyalandı."; }
+ catch(e){ $("xOut").select(); $("xMsg").textContent="Metin seçildi, Ctrl+C (telefonda Kopyala) ile kopyalayın."; } });
+let resetArm=false;
+$("xReset").addEventListener("click",()=>{
+ if(!resetArm){ resetArm=true; $("xReset").textContent="Emin misiniz? Silmek için tekrar basın"; setTimeout(()=>{resetArm=false;$("xReset").textContent="Bu tarayıcıdaki değişiklikleri sil, yayındaki listeye dön";},4000); return; }
+ try{ localStorage.removeItem(KEY); localStorage.removeItem(KEY+"_degisti"); }catch(e){}
+ $("dExp").close(); resetArm=false; load();
+});
+
+load();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "_NASIL": "Bu dosyayi Not Defteri ile acip tirnak icindeki yazilari degistirin. Bir ozelligi kapatmak icin true yerine false yazin. Bos birakilan iletisim kanali sitede gorunmez. Virgul ve tirnaklari silmeyin.",
+
+  "dil": "ru",
+  "magaza_adi": "Elephant",
+  "slogan_ru": "Ассортимент — размером со слона, цены — размером с муравья!",
+  "slogan_tr": "Fil kadar çeşit! Karınca kadar fiyata!",
+  "adres": "г. Москва, ул. Примерная, д. 12",
+  "telefon": "+7 900 000-00-00",
+  "eposta": "",
+  "calisma_saatleri_ru": "Ежедневно 09:00–21:00",
+  "calisma_saatleri_tr": "Her gün 09:00–21:00",
+  "yandex_harita_linki": "https://yandex.ru/maps/?text=Москва",
+
+  "vk": "elephant_shop",
+  "telegram": "elephant_shop",
+  "max_linki": "",
+  "whatsapp": "",
+
+  "yasal_bilgi": "ИП Фамилия И. О., ИНН 000000000000, ОГРНИП 000000000000000",
+
+  "one_cikan_kategoriler": ["Банки"],
+
+  "para_birimi": "₽",
+  "teslimat_ucreti": 300,
+  "ucretsiz_teslimat_alt_limit": 3000,
+
+  "ozellikler": {
+    "sepet": true,
+    "siparis": true,
+    "adres_goster": true,
+    "telefon_goster": true,
+    "calisma_saatleri_goster": true,
+    "harita_goster": true,
+    "arama": true,
+    "kategoriler": true,
+    "eve_teslim": false,
+    "magazadan_teslim_al": true,
+    "dil_secimi": true,
+    "yonetim_baglantisi": true
+  }
+}
