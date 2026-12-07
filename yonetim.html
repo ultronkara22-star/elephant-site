@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
 <title>Ürün Yönetimi</title>
 <style>
 /* VOICE: sakin, büyük, tek bakışta anlaşılır; teknik bilgisi olmayan bir esnaf için
@@ -122,7 +123,11 @@ textarea.out{width:100%;min-height:160px;font:13px/1.4 ui-monospace,Menlo,Consol
    <div class="f"><label for="eSt">Stok</label><input id="eSt" inputmode="numeric" placeholder="boşsa: var"></div>
    <div class="f"><label for="eBi">Birim</label><input id="eBi" list="birs" placeholder="шт."><datalist id="birs"><option>шт.</option><option>набор</option><option>упак.</option><option>кг</option><option>м</option></datalist></div>
   </div>
-  <div class="f"><label for="eAc">Açıklama</label><textarea id="eAc" rows="2"></textarea></div>
+  <div class="two">
+   <div class="f"><label for="eOl">Ölçü</label><input id="eOl" placeholder="ör. 30×20×15 см, 7,5 л"></div>
+   <div class="f"><label for="eMa">Malzeme</label><input id="eMa" list="mals" placeholder="ör. полипропилен"><datalist id="mals"><option>пластик</option><option>полипропилен</option><option>полиэтилен</option><option>стекло</option><option>металл</option></datalist></div>
+  </div>
+  <div class="f"><label for="eAc">Açıklama</label><textarea id="eAc" rows="2" placeholder="Kendi cümlelerinizle yazın (Rusça). Arama motorları kopyalanmış metni sevmez."></textarea></div>
   <div class="f"><label>Fotoğraf</label>
    <div class="photo"><div class="th" id="ePv">?</div>
     <div><input type="file" id="eFoto" accept="image/*" class="hide"><button class="btn sm" type="button" id="bFoto">Fotoğraf seç</button> <button class="btn sm" type="button" id="bFotoX">Kaldır</button><br><small>Telefonda kamerayla da çekebilirsiniz. Otomatik küçültülür.</small></div>
@@ -191,7 +196,7 @@ const norm=o=>{
  let ak=o.aktif; if(ak==null&&o.stokta!=null) ak=o.stokta; ak=yes(ak);
  return {kod:String(o.kod??o.id??"").trim(),ad:String(o.ad??"").trim(),kategori:String(o.kategori??"").trim(),
   fiyat:num(o.fiyat),indirimli_fiyat:num(o.indirimli_fiyat),stok:st,birim:String(o.birim||"шт.").trim(),
-  aciklama:String(o.aciklama??"").trim(),resim:String(o.resim??""),aktif:ak===null?true:ak};
+  aciklama:String(o.aciklama??"").trim(),olcu:String(o.olcu??"").trim(),malzeme:String(o.malzeme??"").trim(),resim:String(o.resim??""),aktif:ak===null?true:ak};
 };
 function save(){
  try{ localStorage.setItem(KEY,JSON.stringify(P)); localStorage.setItem(KEY+"_degisti","1"); }
@@ -273,7 +278,7 @@ function openEd(i){
  $("edT").textContent=i<0?"Yeni ürün":"Ürünü düzenle";
  $("eAd").value=p.ad; $("eFi").value=money(p.fiyat); $("eIn").value=money(p.indirimli_fiyat);
  $("eKa").value=p.kategori||($("cat").value||""); $("eKo").value=p.kod; $("eSt").value=p.stok??"";
- $("eBi").value=p.birim; $("eAc").value=p.aciklama; $("eAk").checked=p.aktif; editImg=p.resim; pv();
+ $("eBi").value=p.birim; $("eAc").value=p.aciklama; $("eOl").value=p.olcu; $("eMa").value=p.malzeme; $("eAk").checked=p.aktif; editImg=p.resim; pv();
  $("bDel").classList.toggle("hide",i<0); $("dEd").showModal(); $("eAd").focus();
 }
 function pv(){ $("ePv").innerHTML=editImg?`<img alt="" src="${esc(editImg)}">`:"?"; }
@@ -298,7 +303,7 @@ $("fEd").addEventListener("submit",e=>{
  let kod=$("eKo").value.trim();
  if(kod&&P.some((p,j)=>p.kod===kod&&j!==editIx)){ toast(`“${kod}” kodu başka bir üründe var. Farklı kod yazın ya da boş bırakın.`); $("eKo").focus(); return; }
  const p=norm({kod:kod||newKod(),ad:$("eAd").value,kategori:$("eKa").value,fiyat:fi,indirimli_fiyat:ind,stok:st,
-  birim:$("eBi").value,aciklama:$("eAc").value,resim:editImg,aktif:$("eAk").checked});
+  birim:$("eBi").value,aciklama:$("eAc").value,olcu:$("eOl").value,malzeme:$("eMa").value,resim:editImg,aktif:$("eAk").checked});
  if(editIx<0) P.unshift(p); else P[editIx]=p;
  if(save()){ $("dEd").close(); toast(editIx<0?`Eklendi: ${p.ad}`:`Kaydedildi: ${p.ad}`); }
 });
@@ -309,7 +314,7 @@ const keyOf=h=>String(h??"").toLocaleLowerCase("tr").replace(/[çğıöşü]/g,c
 const MAP={kod:["kod","id","urunkodu","stokkodu","artikul","артикул","код","sku","barkod"],ad:["urunadi","ad","adi","urun","isim","name","наименование","название","товар"],
  kategori:["kategori","grup","reyon","категория","раздел","category"],fiyat:["fiyat","satisfiyati","price","цена","tutar"],
  indirimli_fiyat:["indirimlifiyat","indirim","скидка","ценасоскидкой","saleprice"],stok:["stok","stokadedi","остаток","количество","stock"],
- birim:["birim","ед","единица","unit"],aciklama:["aciklama","detay","описание","description"],resim:["resim","foto","fotograf","gorsel","image","фото"],
+ birim:["birim","ед","единица","unit"],aciklama:["aciklama","detay","описание","description"],olcu:["olcu","olculer","boyut","размер","размеры","габариты","объем","объём","size"],malzeme:["malzeme","материал","material"],resim:["resim","foto","fotograf","gorsel","image","фото"],
  aktif:["satista","aktif","stokta","durum","active","вналичии"]};
 function mapHead(h){ const m={}; h.forEach((c,ix)=>{ const k=keyOf(c); for(const f in MAP) if(!(f in m)&&MAP[f].includes(k)) m[f]=ix; }); return m; }
 async function readFile(f){
@@ -416,10 +421,10 @@ $("bApply").addEventListener("click",()=>{
 });
 
 /* ---------- dışa aktarma ---------- */
-const toCsv=()=>{ const H=["Kod","Ürün Adı","Kategori","Fiyat (₽)","İndirimli Fiyat (₽)","Stok","Birim","Açıklama","Resim","Satışta"];
+const toCsv=()=>{ const H=["Kod","Ürün Adı","Kategori","Fiyat (₽)","İndirimli Fiyat (₽)","Stok","Birim","Açıklama","Ölçü","Malzeme","Resim","Satışta"];
  const c=v=>{ v=v==null?"":String(v); return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
  const f=v=>v==null?"":String(v).replace(".",",");
- return "﻿"+[H.join(";")].concat(P.map(p=>[p.kod,p.ad,p.kategori,f(p.fiyat),f(p.indirimli_fiyat),p.stok??"",p.birim,p.aciklama,p.resim.startsWith("data:")?"":p.resim,p.aktif?"Evet":"Hayır"].map(c).join(";"))).join("\r\n"); };
+ return "﻿"+[H.join(";")].concat(P.map(p=>[p.kod,p.ad,p.kategori,f(p.fiyat),f(p.indirimli_fiyat),p.stok??"",p.birim,p.aciklama,p.olcu,p.malzeme,p.resim.startsWith("data:")?"":p.resim,p.aktif?"Evet":"Hayır"].map(c).join(";"))).join("\r\n"); };
 const toJson=()=>JSON.stringify(P,null,1);
 function dl(name,text,type){
  try{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; document.body.appendChild(a); a.click(); a.remove();

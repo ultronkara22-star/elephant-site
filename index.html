@@ -3,7 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Elephant Ev Eşyaları</title>
+<title>Elephant — товары для дома: контейнеры, банки, хозтовары | Москва, Чехов</title>
+<meta name="description" content="Хозяйственные товары для дома: контейнеры, банки, всё для кухни, ванной, уборки и сада. Более 500 товаров. Закажите на сайте и заберите в магазине в ТК «Южные ворота» (Москва) или в Чехове.">
+<meta name="keywords" content="хозтовары, товары для дома, пластиковые контейнеры, банки, хозяйственный магазин, Южные ворота, Чехов">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Elephant">
+<meta property="og:title" content="Elephant — товары для дома">
+<meta property="og:description" content="Контейнеры, банки и хозтовары. Закажите на сайте и заберите в магазине.">
+<meta property="og:image" content="og-image.png">
+<meta property="og:locale" content="ru_RU">
+<meta name="theme-color" content="#1f4fd6">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 /* VOICE: friendly neighbourhood shop, cheerful but tidy
    IDEA: a shelf of glossy coloured plastic — boxes, buckets, baskets
@@ -23,7 +34,7 @@ button{cursor:pointer}
 header.hero{background:var(--blue);color:#fff;padding-bottom:0}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
 .logo{font-weight:800;font-size:28px;display:flex;align-items:center;gap:8px}
-.logo svg{width:40px;height:40px}
+
 .toplinks{display:flex;gap:8px;flex-wrap:wrap}
 .pill svg{width:20px;height:20px;flex:none}
 .pill{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:800}
@@ -114,9 +125,42 @@ form input,form textarea{width:100%;min-height:44px;border:2px solid var(--line)
 @media(max-width:700px){.herog{grid-template-columns:1fr;margin-top:16px}.scene{max-width:270px;margin:0 auto}.herog h1{font-size:clamp(30px,8.4vw,44px)}.perks{margin-bottom:18px}
  .fcart.on{display:flex}body.hasf main{padding-bottom:90px}}
 @media(max-width:560px){.band{padding-left:14px;padding-right:14px}.bar{padding:10px 14px}
- .top{flex-wrap:nowrap}.logo{font-size:24px}.logo svg{width:34px;height:34px}.toplinks{flex-wrap:nowrap;gap:6px}#callTop{display:none}#cartBtn .lbl{display:none}.pill{padding:0 12px}
+ .top{flex-wrap:nowrap}.logo{font-size:24px}.logo .lg{width:46px;height:46px}.logo .lg img{width:40px;height:40px}.toplinks{flex-wrap:nowrap;gap:6px}#callTop{display:none}#cartBtn .lbl{display:none}.pill{padding:0 12px}
  .facts span,.perks span{font-size:14px;padding:5px 12px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.p{border-radius:14px}.p .b{padding:10px 10px 12px}.p h3{font-size:14px}.pr b{font-size:17px}.pr b.ask{font-size:13px}.add{min-height:40px;font-size:14px;border-radius:10px}.p .img img{padding:6px}.p:hover{transform:none}}
+/* sort, low stock, about, legal links */
+.gh .r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.sort{min-height:40px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);padding:0 10px;font-weight:600;font-size:15px}
+.tag.low{background:#ff9f43;color:#141a2e}
+.p .img a,.p h3 a{color:inherit;text-decoration:none}.p .img a{position:absolute;inset:0;display:block}
+.p h3 a:hover{text-decoration:underline}
+.about{background:var(--card)}.about p{font-size:18px;max-width:46em;margin:12px 0 0}
+.about .pill{background:var(--blue2);margin-top:16px}
+.shops{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+.shops div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.shops b{display:block}
+.flinks{display:flex;gap:14px;flex-wrap:wrap}
+.chk a{color:inherit}
+.logo .lg{width:54px;height:54px;border-radius:50%;background:#ffc53d;display:grid;place-items:center;flex:none}.logo .lg img{width:48px;height:48px}
+/* product dialog */
+dialog.pd{border:0;border-radius:20px;padding:0;width:min(760px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--bg);color:var(--ink);box-shadow:0 30px 80px -20px rgba(10,15,35,.6)}
+dialog.pd::backdrop{background:rgba(10,15,35,.55)}
+.pdg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pdi{background:#fff;aspect-ratio:1;display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;position:relative}
+.pdi img{width:100%;height:100%;object-fit:contain;padding:18px}.pdi svg{width:50%}
+.pdb{padding:22px;display:flex;flex-direction:column;gap:10px}
+.pdb h2{font-size:24px;line-height:1.2}
+.pdb dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:4px 0;font-size:15px}.pdb dt{color:var(--mut)}.pdb dd{margin:0;font-weight:600}
+.pdb .ok2{color:#1f8f58}.pdb .lw{color:#d9731a}.pdb .no{color:var(--cor)}
+.pdx{position:absolute;top:10px;right:10px;z-index:2}
+.rel{padding:0 22px 22px}.rel h3{font-size:17px;margin:0 0 10px}
+.sgl{display:grid;gap:8px}
+.sgi{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:6px 8px}
+.sgi img,.sgi .sph{width:48px;height:48px;object-fit:contain;background:#fff;border-radius:8px}
+.sgi a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sgi small{display:block;color:var(--mut);font-size:13px}
+.sgi button{width:40px;height:40px;border-radius:10px;border:0;background:var(--blue2);color:#fff;font-weight:800;font-size:20px}
+.sg{margin-top:18px}.sg h3{font-size:16px;margin:0 0 8px}
+@media(max-width:640px){.pdg{grid-template-columns:1fr}.pdi{aspect-ratio:4/3}.pdb{padding:16px}.rel{padding:0 16px 16px}}
 @media(prefers-reduced-motion:reduce){.drawer{transition:none}}
 </style>
 </head>
@@ -124,7 +168,7 @@ form input,form textarea{width:100%;min-height:44px;border:2px solid var(--line)
 <header class="hero band">
  <div class="wrap">
   <div class="top">
-   <div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ffc53d"/><path d="M11 25c0-7 4-12 10-12 5 0 9 4 9 9v8h-4v-5h-3v5h-4v-4c-2 0-3 1-3 3v3c-3 0-5-3-5-7z" fill="#1f4fd6"/><circle cx="25" cy="19" r="1.4" fill="#fff"/></svg><span id="sname">Elephant</span></div>
+   <div class="logo"><span class="lg"><img src="logo.png" alt="" width="38" height="38"></span><span id="sname">Elephant</span></div>
    <div class="toplinks">
     <div class="lang" id="lang"><button type="button" data-l="ru">RU</button><button type="button" data-l="tr">TR</button></div>
     <a class="pill" id="callTop" href="#iletisim" data-i="contact">Контакты</a>
@@ -159,18 +203,25 @@ form input,form textarea{width:100%;min-height:44px;border:2px solid var(--line)
 </div></div>
 
 <main class="band"><div class="wrap">
- <div class="gh"><h2 id="ctitle"></h2><span id="ccount"></span></div>
+ <div class="gh"><h2 id="ctitle"></h2><div class="r"><span id="ccount"></span><select class="sort" id="sort" aria-label="sort"></select></div></div>
  <div class="grid" id="grid"><div class="empty">…</div></div>
  <p class="note" id="shown" style="text-align:center"></p><button class="pill y hide" id="more" type="button" style="display:flex;margin:8px auto 0">Показать ещё</button>
  <p class="note" id="src"></p>
 </div></main>
+
+<section class="about band hide" id="onas"><div class="wrap">
+ <h2 style="font-size:clamp(28px,4vw,40px)" data-i="about">О магазине</h2>
+ <p id="aboutTx"></p>
+ <a class="pill hide" id="revBtn" href="#" target="_blank" rel="noopener" data-i="reviews">Отзывы о нас на Яндекс Картах</a>
+</div></section>
 
 <section class="contact band" id="iletisim"><div class="wrap">
  <h2 style="font-size:clamp(30px,4vw,44px)" data-i="reach">Как с нами связаться</h2>
  <div class="cg" id="cg"></div>
 </div></section>
 
-<footer><span><span id="copy"></span><br><span class="legal" id="legal"></span></span><a id="admin" href="yonetim.html" data-i="admin">Управление</a></footer>
+<footer><span><span id="copy"></span><br><span class="legal" id="legal"></span></span><span class="flinks"><a href="politika.html" data-i="privacy">Политика конфиденциальности</a><a href="vozvrat.html" data-i="returns">Возврат и обмен</a><a id="admin" href="yonetim.html" rel="nofollow" data-i="admin">Управление</a></span></footer>
+<dialog class="pd" id="pd" aria-labelledby="pdT"><button class="x pdx" id="pdX" type="button" aria-label="×">×</button><div id="pdC"></div></dialog>
 
 <button class="fcart" id="fcart" type="button"><span style="display:flex;align-items:center;gap:8px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" width="22" height="22" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.3"/><circle cx="18" cy="20.5" r="1.3"/></svg><span data-i="cart">Корзина</span> <span class="cnt" id="fcnt">0</span></span><span id="ftot"></span></button>
 <div id="cartUI">
@@ -183,8 +234,8 @@ form input,form textarea{width:100%;min-height:44px;border:2px solid var(--line)
 
 <script>
 {
-const DEF={dil:"ru",magaza_adi:"Elephant",slogan_ru:"",slogan_tr:"",adres:"",telefon:"",eposta:"",calisma_saatleri_ru:"",calisma_saatleri_tr:"",yandex_harita_linki:"",vk:"",telegram:"",max_linki:"",whatsapp:"",yasal_bilgi:"",para_birimi:"₽",teslimat_ucreti:0,ucretsiz_teslimat_alt_limit:0,
- one_cikan_kategoriler:[],ozellikler:{sepet:true,siparis:true,adres_goster:true,telefon_goster:true,calisma_saatleri_goster:true,harita_goster:true,arama:true,kategoriler:true,eve_teslim:true,magazadan_teslim_al:true,dil_secimi:true,yonetim_baglantisi:true}};
+const DEF={dil:"ru",magaza_adi:"Elephant",slogan_ru:"",slogan_tr:"",adres:"",telefon:"",eposta:"",calisma_saatleri_ru:"",calisma_saatleri_tr:"",yandex_harita_linki:"",vk:"",telegram:"",max_linki:"",whatsapp:"",yasal_bilgi:"",para_birimi:"₽",teslimat_ucreti:0,ucretsiz_teslimat_alt_limit:0,magazalar:[],sms_telefon:"",instagram:"",yandex_yorum_linki:"",hakkimizda_ru:"",hakkimizda_tr:"",hazirlama_suresi_ru:"",hazirlama_suresi_tr:"",az_stok_limiti:3,yandex_metrika_id:"",
+ one_cikan_kategoriler:[],ozellikler:{sepet:true,siparis:true,adres_goster:true,telefon_goster:true,calisma_saatleri_goster:true,harita_goster:true,arama:true,kategoriler:true,eve_teslim:true,magazadan_teslim_al:true,dil_secimi:true,yonetim_baglantisi:true,hakkimizda:true,urun_detay:true,siralama:true,oneriler:true}};
 const TX={
 ru:{contact:"Контакты",cart:"Корзина",intro:"Контейнеры, банки, товары для кухни, ванной и балкона. Соберите корзину, отправьте заказ — и заберите его в нашем магазине.",reach:"Как с нами связаться",admin:"Управление",yourCart:"Ваша корзина",
  search:"Поиск: контейнер, ведро, корзина…",all:"Все",phone:"Телефон",address:"Адрес",hours:"Часы работы",email:"E-mail",map:"Открыть в Яндекс Картах",noContact:"Контакты не указаны.",
@@ -194,8 +245,10 @@ ru:{contact:"Контакты",cart:"Корзина",intro:"Контейнеры
  consent:"Я согласен(на) на обработку персональных данных для оформления заказа (152-ФЗ)",prep:"Оформить заказ",err:h=>`Укажите имя, корректный телефон${h?", адрес":""} и дайте согласие.`,
  ready:"Заказ готов. Скопируйте текст и отправьте его удобным способом — мы перезвоним для подтверждения.",copy:"Скопировать текст заказа",copied:"Скопировано",copyFail:"Не удалось скопировать",
  viaSms:"Отправить по SMS",viaVk:"Написать в VK",viaTg:"Написать в Telegram",viaMax:"Написать в MAX",viaWa:"Написать в WhatsApp",call:"Или позвоните:",callUs:"Для заказа позвоните нам",
- allProd:"Все товары",cnt:n=>`${n} ${n%10==1&&n%100!=11?"товар":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"товара":"товаров"}`,photoSoon:"Фото скоро",pPickup:"Самовывоз из магазина",pRub:"Цены в рублях",pMany:n=>`Более ${n} товаров`,
- msgHi:s=>`Здравствуйте! Хочу сделать заказ в магазине ${s}.`,mName:"Имя",mTel:"Телефон",mDel:"Получение",mAddr:"Адрес",mNote:"Комментарий"},
+ allProd:"Все товары",cnt:n=>`${n} ${n%10==1&&n%100!=11?"товар":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"товара":"товаров"}`,photoSoon:"Фото скоро",pPickup:"Самовывоз из магазина",pMany:n=>`Более ${n} товаров`,
+ msgHi:s=>`Здравствуйте! Хочу сделать заказ в магазине ${s}.`,mName:"Имя",mTel:"Телефон",mDel:"Получение",mAddr:"Адрес",mNote:"Комментарий",
+ seoT:"товары для дома: контейнеры, банки, хозтовары",about:"О магазине",reviews:"Отзывы о нас на Яндекс Картах",privacy:"Политика конфиденциальности",returns:"Возврат и обмен",consentL:"обработку персональных данных",
+ sortDef:"По умолчанию",sortCheap:"Сначала дешевле",sortExp:"Сначала дороже",sortName:"По названию",low:n=>`Осталось ${n} шт.`,inStock:"В наличии",avail:"Наличие",size:"Размер",mat:"Материал",code:"Артикул",cat:"Категория",getIt:"Получение",pickupAt:"Самовывоз из магазина",rel:"Похожие товары",withThis:"С этим также берут",stores:"Магазины",instagram:"Instagram"},
 tr:{contact:"İletişim",cart:"Sepet",intro:"Saklama kutuları, kavanozlar, mutfak, banyo ve balkon ürünleri. Sepeti doldurun, siparişi gönderin, mağazamızdan teslim alın.",reach:"Bize ulaşın",admin:"Yönetim",yourCart:"Sepetiniz",
  search:"Ürün ara: kutu, kova, sepet…",all:"Tümü",phone:"Telefon",address:"Adres",hours:"Çalışma saatleri",email:"E-posta",map:"Yandex Haritalar'da aç",noContact:"İletişim bilgisi eklenmedi.",
  off:"indirim",ask:"Fiyat sorunuz",more:"Daha fazla göster",shown:(a,b)=>`${b} üründen ${a} tanesi gösteriliyor`,askNote:"İşaretli ürünlerin fiyatını sipariş onayında bildireceğiz.",out:"Stokta yok",add:"Sepete ekle",inCart:n=>`✓ Sepette: ${n} · +1`,noMatch:"Aramanıza uyan ürün yok.",noProd:"Henüz ürün eklenmedi.",local:"Bu tarayıcıda yönetim sayfasından eklenen ürünler gösteriliyor.",
@@ -204,12 +257,16 @@ tr:{contact:"İletişim",cart:"Sepet",intro:"Saklama kutuları, kavanozlar, mutf
  consent:"Sipariş için kişisel verilerimin işlenmesini kabul ediyorum (152-FZ)",prep:"Siparişi hazırla",err:h=>`Lütfen ad, geçerli telefon${h?", adres":""} girin ve onay kutusunu işaretleyin.`,
  ready:"Sipariş hazır. Metni kopyalayıp size uygun kanaldan gönderin; onay için sizi arayacağız.",copy:"Sipariş metnini kopyala",copied:"Kopyalandı",copyFail:"Kopyalanamadı",
  viaSms:"SMS ile gönder",viaVk:"VK'dan yaz",viaTg:"Telegram'dan yaz",viaMax:"MAX'tan yaz",viaWa:"WhatsApp'tan yaz",call:"Ya da arayın:",callUs:"Sipariş için bizi arayın",
- allProd:"Tüm ürünler",cnt:n=>`${n} ürün`,photoSoon:"Fotoğraf yakında",pPickup:"Mağazadan teslim",pRub:"Fiyatlar ruble",pMany:n=>`${n}+ çeşit ürün`,
- msgHi:s=>`Merhaba, ${s} mağazasından sipariş vermek istiyorum.`,mName:"Ad",mTel:"Telefon",mDel:"Teslimat",mAddr:"Adres",mNote:"Not"}};
+ allProd:"Tüm ürünler",cnt:n=>`${n} ürün`,photoSoon:"Fotoğraf yakında",pPickup:"Mağazadan teslim",pMany:n=>`${n}+ çeşit ürün`,
+ msgHi:s=>`Merhaba, ${s} mağazasından sipariş vermek istiyorum.`,mName:"Ad",mTel:"Telefon",mDel:"Teslimat",mAddr:"Adres",mNote:"Not",
+ seoT:"ev eşyaları: saklama kutuları, kavanozlar",about:"Hakkımızda",reviews:"Yandex Haritalar'daki yorumlarımız",privacy:"Gizlilik politikası",returns:"İade ve değişim",consentL:"kişisel verilerimin işlenmesini",
+ sortDef:"Varsayılan",sortCheap:"Önce ucuz",sortExp:"Önce pahalı",sortName:"Ada göre",low:n=>`Son ${n} adet`,inStock:"Stokta var",avail:"Stok",size:"Ölçü",mat:"Malzeme",code:"Kod",cat:"Kategori",getIt:"Teslim",pickupAt:"Mağazadan teslim",rel:"Benzer ürünler",withThis:"Bununla birlikte alınanlar",stores:"Mağazalar",instagram:"Instagram"}};
 // Kategori adlarinin Turkce karsiliklari (TR secilince gorunur). Yeni kategori eklerseniz buraya da ekleyebilirsiniz.
 const CAT_TR={"Банки":"Kavanozlar","Хранение":"Saklama","Кухня":"Mutfak","Для дома":"Ev için","Сад и мебель":"Bahçe ve mobilya","Чистота дома":"Temizlik","Детские товары":"Çocuk ürünleri","Комоды":"Çekmeceli dolaplar","Коллекции: вязаный узор, ажур, плетёные":"Koleksiyonlar: örgü, dantel, hasır","Товары для животных":"Evcil hayvan ürünleri","Ванная":"Banyo"};
 const catName=c=>L==="tr"&&CAT_TR[c]||c;
-let S=DEF,P=[],cart={},cat="",L="ru";
+let S=DEF,P=[],cart={},cat="",L="ru",srt="";
+const lowN=p=>{const l=+S.az_stok_limiti||0;return p.stokta&&p.stok!==null&&p.stok>0&&p.stok<=l?p.stok:0};
+const shops=()=>{const m=Array.isArray(S.magazalar)?S.magazalar.filter(x=>x&&x.adres):[];return m.length?m:(S.adres?[{adres:S.adres,harita:S.yandex_harita_linki}]:[])};
 const $=id=>document.getElementById(id);
 const T=k=>(TX[L]||TX.ru)[k];
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -221,7 +278,7 @@ const yes=v=>!(v===false||v===0||/^(hayir|hayır|false|0|no|нет)$/i.test(Stri
 const safeImg=r=>typeof r==="string"&&(/^data:image\/(png|jpe?g|gif|webp);/i.test(r)||/^[\w\-./]+\.(jpe?g|png|webp|gif|svg)$/i.test(r)&&!r.includes("..")||/^https:\/\/[^\s"'<>]+$/i.test(r))?r:"";
 const handle=s=>String(s||"").trim().replace(/^@/,"").replace(/^https?:\/\/[^/]+\//,"").replace(/[^\w.\-]/g,"");
 function norm(p,i){const id=String(p.kod??p.id??("u"+i));const stok=p.stok===undefined||p.stok===""||p.stok===null?null:+p.stok;
- const ind=+p.indirimli_fiyat||0;return{id,ad:String(p.ad||"—"),kategori:String(p.kategori||"—"),fiyat:+p.fiyat||0,ind:ind>0&&ind<+p.fiyat?ind:0,np:!(+p.fiyat>0),birim:String(p.birim||"шт"),aciklama:String(p.aciklama||""),resim:safeImg(p.resim),
+ const ind=+p.indirimli_fiyat||0;return{id,ad:String(p.ad||"—"),kategori:String(p.kategori||"—"),fiyat:+p.fiyat||0,ind:ind>0&&ind<+p.fiyat?ind:0,np:!(+p.fiyat>0),birim:String(p.birim||"шт"),aciklama:String(p.aciklama||""),olcu:String(p.olcu||""),malzeme:String(p.malzeme||""),stok,birlikte:String(p.birlikte||"").split(/[,;\s]+/).filter(Boolean),resim:safeImg(p.resim),
  gizli:p.aktif!==undefined&&!yes(p.aktif),stokta:p.stokta!==undefined?yes(p.stokta):(stok===null||stok>0)}}
 const price=p=>p.ind||p.fiyat;
 const COL=["#ffc53d","#ff5a4e","#7fd1c7","#2bb673","#9cc3ff","#b48cff","#ff9f43"];
@@ -236,11 +293,11 @@ async function load(){
  if(!srcLocal){raw=null;for(const f of ["urunler.json","products.json"]){try{raw=await getJSON(f);break}catch(e){}}}
  P=(Array.isArray(raw)?raw:[]).map(norm).filter(p=>!p.gizli);
  cart=ls.get("elephant_sepet")||{};for(const k in cart)if(!P.find(p=>p.id===k&&p.stokta))delete cart[k];
- all();
+ all();metrika();ld();fromHash();
 }
 function all(){apply();render();renderCart()}
 function apply(){
- document.documentElement.lang=L;document.title=S.magaza_adi;
+ document.documentElement.lang=L;if(!$("pd").open)document.title=S.magaza_adi+" — "+T("seoT");
  for(const e of document.querySelectorAll("[data-i]"))e.textContent=T(e.dataset.i);
  for(const b of document.querySelectorAll("#lang button"))b.classList.toggle("on",b.dataset.l===L);
  $("lang").classList.toggle("hide",!F("dil_secimi"));
@@ -250,12 +307,16 @@ function apply(){
  const facts=[],cg=[],ch=chans();
  if(F("telefon_goster")&&tel){facts.push(`☎ <a href="${esc(telHref)}">${esc(tel)}</a>`);cg.push(`<div><b>${T("phone")}</b><a href="${esc(telHref)}">${esc(tel)}</a></div>`)}
  for(const c of ch.filter(c=>c.k!=="sms"))cg.push(`<div><b>${esc(c.n)}</b><a href="${esc(c.u)}">${esc(c.v)}</a></div>`);
- if(F("adres_goster")&&S.adres){facts.push(esc(S.adres));cg.push(`<div><b>${T("address")}</b>${esc(S.adres)}${F("harita_goster")&&/^https:\/\//.test(S.yandex_harita_linki)?`<br><a href="${esc(S.yandex_harita_linki)}">${T("map")}</a>`:""}</div>`)}
+ const SH=shops();if(F("adres_goster")&&SH.length){facts.push(esc(SH.map(x=>x["ad_"+L]||x.ad_ru||x.adres).join(" · ")));for(const x of SH)cg.push(`<div><b>${esc(x["ad_"+L]||x.ad_ru||T("address"))}</b>${esc(x.adres)}${F("harita_goster")&&/^https:\/\//.test(x.harita||"")?`<br><a href="${esc(x.harita)}" target="_blank" rel="noopener">${T("map")}</a>`:""}</div>`)}
+ const ig=handle(S.instagram);if(ig)cg.push(`<div><b>${T("instagram")}</b><a href="https://instagram.com/${esc(ig)}" target="_blank" rel="noopener">@${esc(ig)}</a></div>`);
+ const ab=S["hakkimizda_"+L]||S.hakkimizda_ru;$("onas").classList.toggle("hide",!F("hakkimizda")||!ab);$("aboutTx").textContent=ab||"";
+const rv=S.yandex_yorum_linki||"";$("revBtn").classList.toggle("hide",!/^https:\/\//.test(rv));if(/^https:\/\//.test(rv))$("revBtn").href=rv;
+ $("sort").classList.toggle("hide",!F("siralama"));$("sort").innerHTML=[["",T("sortDef")],["ucuz",T("sortCheap")],["pahali",T("sortExp")],["ad",T("sortName")]].map(([v,n])=>`<option value="${v}"${v===srt?" selected":""}>${esc(n)}</option>`).join("");
  if(F("calisma_saatleri_goster")&&hrs){facts.push(esc(hrs));cg.push(`<div><b>${T("hours")}</b>${esc(hrs)}</div>`)}
  if(S.eposta)cg.push(`<div><b>${T("email")}</b>${esc(S.eposta)}</div>`);
  $("facts").innerHTML=facts.map(f=>`<span>${f}</span>`).join("");
  const n50=Math.floor(P.length/50)*50;
- $("perks").innerHTML=[F("magazadan_teslim_al")&&!F("eve_teslim")&&T("pPickup"),n50>=50&&T("pMany")(n50),(S.para_birimi||"₽")==="₽"&&T("pRub")].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join("");
+ $("perks").innerHTML=[F("magazadan_teslim_al")&&!F("eve_teslim")&&T("pPickup"),n50>=50&&T("pMany")(n50)].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join("");
  $("cg").innerHTML=cg.join("")||`<div>${T("noContact")}</div>`;
  $("iletisim").classList.toggle("hide",!cg.length);$("callTop").classList.toggle("hide",!cg.length);
  $("q").classList.toggle("hide",!F("arama"));$("cats").classList.toggle("hide",!F("kategoriler"));
@@ -266,7 +327,7 @@ function apply(){
  $("src").textContent=srcLocal?T("local"):"";
 }
 // Iletisim/siparis kanallari: ayarlar.json'da dolu olanlar gorunur
-function chans(msg){const r=[],t=String(S.telefon||"").replace(/[^\d+]/g,"");
+function chans(msg){const r=[],t0=String(S.telefon||"").replace(/[^\d+]/g,""),t=String(S.sms_telefon||"").replace(/[^\d+]/g,"")||(/^(\+7|8)9\d{9}$/.test(t0)?t0:"");// SMS sadece cep numarasina gider
  if(t&&msg!==undefined)r.push({k:"sms",n:T("viaSms"),u:`sms:${t}?&body=${encodeURIComponent(msg)}`,c:"#5b6480"});
  const vk=handle(S.vk);if(vk)r.push({k:"vk",n:"VK",v:"vk.com/"+vk,u:"https://vk.me/"+vk,b:T("viaVk"),c:"#0077ff"});
  const tg=handle(S.telegram);if(tg)r.push({k:"tg",n:"Telegram",v:"@"+tg,u:"https://t.me/"+tg,b:T("viaTg"),c:"#229ed9"});
@@ -279,9 +340,10 @@ function render(){
  $("cats").innerHTML=[["",T("all"),P.length],...cats.map(c=>[c,catName(c),cc[c]])].map(([v,n,k])=>`<button class="cat${v===cat?" on":""}" data-c="${esc(v)}" type="button">${esc(n)}<small>${k}</small></button>`).join("");
  const q=$("q").value.trim().toLocaleLowerCase(loc());
  const V0=P.filter(p=>(!cat||p.kategori===cat)&&(!q||(p.ad+" "+p.aciklama+" "+p.kategori+" "+p.id).toLocaleLowerCase(loc()).includes(q))).sort((a,b)=>!a.resim-!b.resim);// fotografli urunler once
+ if(srt==="ucuz"||srt==="pahali")V0.sort((a,b)=>a.np-b.np||(srt==="ucuz"?price(a)-price(b):price(b)-price(a)));else if(srt==="ad")V0.sort((a,b)=>a.ad.localeCompare(b.ad,loc()));
  const V=V0.slice(0,lim);$("ctitle").textContent=cat?catName(cat):T("allProd");$("ccount").textContent=T("cnt")(V0.length);$("more").classList.toggle("hide",V0.length<=lim);$("more").textContent=T("more");$("shown").textContent=V0.length>lim?T("shown")(V.length,V0.length):"";
- $("grid").innerHTML=V.length?V.map(p=>`<article class="p"><div class="img"${p.resim?"":` style="background:${catCol(p.kategori)}33"`}>${p.resim?`<img src="${esc(p.resim)}" alt="${esc(p.ad)}" loading="lazy">`:ph(catCol(p.kategori))}${!p.stokta?`<span class="tag out">${T("out")}</span>`:p.ind?`<span class="tag">−${Math.round(100-p.ind/p.fiyat*100)}%</span>`:""}</div>
- <div class="b"><span class="k">${esc(catName(p.kategori))} · ${esc(p.id)}</span><h3>${esc(p.ad)}</h3>${p.aciklama?`<p class="d">${esc(p.aciklama)}</p>`:""}
+ $("grid").innerHTML=V.length?V.map(p=>`<article class="p"><div class="img"${p.resim?"":` style="background:${catCol(p.kategori)}33"`}>${p.resim?`<img src="${esc(p.resim)}" alt="${esc(p.ad)}" loading="lazy">`:ph(catCol(p.kategori))}${F("urun_detay")?`<a href="#urun-${esc(p.id)}" aria-label="${esc(p.ad)}"></a>`:""}${!p.stokta?`<span class="tag out">${T("out")}</span>`:lowN(p)?`<span class="tag low">${T("low")(lowN(p))}</span>`:p.ind?`<span class="tag">−${Math.round(100-p.ind/p.fiyat*100)}%</span>`:""}</div>
+ <div class="b"><span class="k">${esc(catName(p.kategori))} · ${esc(p.id)}</span><h3>${F("urun_detay")?`<a href="#urun-${esc(p.id)}">${esc(p.ad)}</a>`:esc(p.ad)}</h3>${p.olcu?`<p class="d">${esc(p.olcu)}</p>`:""}
  <div class="pr">${p.np?`<b class="ask">${T("ask")}</b>`:`<b>${money(price(p))}</b>${p.ind?`<s>${money(p.fiyat)}</s>`:""}<span class="k">/ ${esc(p.birim)}</span>`}</div>
  ${F("sepet")?`<button class="add${cart[p.id]?" in":""}" data-id="${esc(p.id)}" type="button" ${p.stokta?"":"disabled"}>${p.stokta?(cart[p.id]?T("inCart")(cart[p.id]):T("add")):T("out")}</button>`:""}</div></article>`).join("")
  :`<div class="empty">${P.length?T("noMatch"):T("noProd")}</div>`;
@@ -296,14 +358,14 @@ function renderCart(){
  const opts=[F("eve_teslim")&&["eve",T("home")],F("magazadan_teslim_al")&&["magaza",T("pickup")]].filter(Boolean);
  $("db").innerHTML=I.map(({p,n})=>`<div class="ci"><span class="n">${esc(p.ad)}</span><b style="white-space:nowrap">${p.np?"—":money(price(p)*n)}</b>
  <span class="qty"><button type="button" data-m="${esc(p.id)}" aria-label="${T("dec")}">−</button><span>${n} ${esc(p.birim)}</span><button type="button" data-p="${esc(p.id)}" aria-label="${T("inc")}">+</button></span><span class="k">${p.np?T("ask"):money(price(p))+" / "+esc(p.birim)}</span></div>`).join("")
- +`<div class="sum" id="sum"></div>`
+ +sgBlock()+`<div class="sum" id="sum"></div>`
  +(F("siparis")?`<form id="of" novalidate>
  <label for="fa">${T("name")}</label><input id="fa" autocomplete="name">
  <label for="ft">${T("tel")}</label><input id="ft" type="tel" autocomplete="tel" placeholder="+7 9xx xxx-xx-xx">
  ${opts.length>1?`<label>${T("delivery")}</label><div class="radio">${opts.map((o,i)=>`<label><input type="radio" name="tes" value="${o[0]}" ${i?"":"checked"}> ${o[1]}</label>`).join("")}</div>`:opts.length?`<input type="hidden" name="tes" value="${opts[0][0]}">`:""}
  <div id="adrBox"><label for="fd">${T("addr")}</label><textarea id="fd" rows="3" autocomplete="street-address"></textarea></div>
  <label for="fn">${T("note")}</label><input id="fn">
- <label class="chk"><input type="checkbox" id="fc"> <span>${T("consent")}</span></label>
+ <label class="chk"><input type="checkbox" id="fc"> <span>${T("consent")} · <a href="politika.html" target="_blank">${T("privacy")}</a></span></label>
  <p class="err" id="er"></p><button class="big" type="submit">${T("prep")}</button><div id="res"></div></form>`:`<p class="note">${T("callUs")}${S.telefon?": "+esc(S.telefon):""}</p>`);
  sum();
 }
@@ -322,15 +384,52 @@ function order(e){e.preventDefault();
  <div class="chan">${chans(msg).map(c=>`<a href="${esc(c.u)}" style="background:${c.c}">${esc(c.b||c.n)}</a>`).join("")}</div>${S.telefon?`<p class="note">${T("call")} ${esc(S.telefon)}</p>`:""}</div>`;
  $("cp").onclick=async()=>{try{await navigator.clipboard.writeText(msg);$("cp").textContent=T("copied")}catch(e){$("cp").textContent=T("copyFail")}};
 }
+// Oneriler: once urundeki "birlikte" kodlari, sonra ayni kategoriden fotografli urunler
+function related(base,excl,n){const ids=new Set(excl),out=[];const push=p=>{if(p&&p.stokta&&!ids.has(p.id)&&out.length<n){ids.add(p.id);out.push(p)}};
+ for(const b of base)for(const k of b.birlikte)push(P.find(p=>p.id===k));
+ const cats=new Set(base.map(b=>b.kategori)),seed=base.reduce((s,b)=>s+b.id.length+b.ad.length,0);
+ const pool=P.filter(p=>cats.has(p.kategori)&&p.stokta&&!ids.has(p.id)).sort((a,b)=>!a.resim-!b.resim);const ph0=pool.filter(p=>p.resim),rest=pool.filter(p=>!p.resim);
+ const rot=a=>a.length?a.slice(seed%a.length).concat(a.slice(0,seed%a.length)):a;for(const p of rot(ph0).concat(rest))push(p);return out}
+const sgRow=p=>`<div class="sgi">${p.resim?`<img src="${esc(p.resim)}" alt="" loading="lazy">`:`<span class="sph" style="background:${catCol(p.kategori)}55"></span>`}<span><a href="#urun-${esc(p.id)}">${esc(p.ad)}</a><small>${p.np?T("ask"):money(price(p))}</small></span><button type="button" data-p="${esc(p.id)}" aria-label="${T("add")}">+</button></div>`;
+function sgBlock(){if(!F("oneriler"))return"";const I=items();const R=related(I.map(x=>x.p),I.map(x=>x.p.id),3);return R.length?`<div class="sg"><h3>${T("withThis")}</h3><div class="sgl">${R.map(sgRow).join("")}</div></div>`:""}
+let pdId="";
+function showP(id){const p=P.find(x=>x.id===id);if(!p||!F("urun_detay"))return closeP();pdId=id;
+ const lw=lowN(p),pk=S["hazirlama_suresi_"+L]||S.hazirlama_suresi_ru;
+ const rows=[[T("code"),esc(p.id)],[T("cat"),esc(catName(p.kategori))],p.olcu&&[T("size"),esc(p.olcu)],p.malzeme&&[T("mat"),esc(p.malzeme)],
+  [T("avail"),!p.stokta?`<span class="no">${T("out")}</span>`:lw?`<span class="lw">${T("low")(lw)}</span>`:`<span class="ok2">${T("inStock")}</span>`],
+  F("magazadan_teslim_al")&&[T("getIt"),T("pickupAt")+(pk?`<br><small style="font-weight:400">${esc(pk)}</small>`:"")]].filter(Boolean);
+ const R=related([p],[p.id],4);
+ $("pdC").innerHTML=`<div class="pdg"><div class="pdi">${p.resim?`<img src="${esc(p.resim)}" alt="${esc(p.ad)}">`:ph(catCol(p.kategori))}</div>
+ <div class="pdb"><h2 id="pdT">${esc(p.ad)}</h2><div class="pr">${p.np?`<b class="ask">${T("ask")}</b>`:`<b>${money(price(p))}</b>${p.ind?`<s>${money(p.fiyat)}</s>`:""}<span class="k">/ ${esc(p.birim)}</span>`}</div>
+ <dl>${rows.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>${p.aciklama?`<p style="margin:0">${esc(p.aciklama)}</p>`:""}
+ ${F("sepet")?`<button class="add${cart[p.id]?" in":""}" data-id="${esc(p.id)}" type="button" ${p.stokta?"":"disabled"}>${p.stokta?(cart[p.id]?T("inCart")(cart[p.id]):T("add")):T("out")}</button>`:""}</div></div>
+ ${R.length?`<div class="rel"><h3>${T("rel")}</h3><div class="sgl">${R.map(sgRow).join("")}</div></div>`:""}`;
+ document.title=p.ad+" — "+S.magaza_adi;if(!$("pd").open)$("pd").showModal();$("pd").scrollTop=0}
+function closeP(){pdId="";if($("pd").open)$("pd").close();document.title=S.magaza_adi+" — "+T("seoT");if(/^#urun-/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}
+function fromHash(){const m=decodeURIComponent(location.hash).match(/^#urun-(.+)$/);if(m)showP(m[1]);else if($("pd").open)closeP()}
+window.addEventListener("hashchange",fromHash);
+$("pdX").onclick=closeP;$("pd").addEventListener("close",()=>{if(pdId)closeP()});
+$("pd").addEventListener("click",e=>{if(e.target===$("pd")){closeP();return}
+ const a=e.target.closest("[data-id]"),pl=e.target.closest("[data-p]");if(a&&!a.disabled){cart[a.dataset.id]=(cart[a.dataset.id]||0)+1;renderCart();render();showP(pdId)}
+ else if(pl){cart[pl.dataset.p]=(cart[pl.dataset.p]||0)+1;renderCart();render();pl.textContent="✓";pl.disabled=true}});
+$("sort").addEventListener("change",e=>{srt=e.target.value;lim=24;render()});
+// Yandex Metrica: ayarlar.json'da yandex_metrika_id doluysa calisir
+function metrika(){const id=String(S.yandex_metrika_id||"").replace(/\D/g,"");if(!id)return;
+ (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");
+ ym(+id,"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false})}
+// Arama motorlari icin magaza bilgisi (schema.org)
+function ld(){const SH=shops();const d={"@context":"https://schema.org","@type":"Store",name:S.magaza_adi,description:S.hakkimizda_ru||undefined,telephone:S.telefon||undefined,image:new URL("og-image.png",location.href).href,url:location.href.split("#")[0],
+ address:SH.map(x=>({"@type":"PostalAddress",streetAddress:x.adres,addressCountry:"RU"})),sameAs:S.instagram?["https://instagram.com/"+handle(S.instagram)]:undefined};
+ const e=document.createElement("script");e.type="application/ld+json";e.textContent=JSON.stringify(d);document.head.appendChild(e)}
 const openCart=o=>document.body.classList.toggle("open",o);
 $("cartBtn").onclick=$("fcart").onclick=()=>openCart(true);
 new IntersectionObserver(([e])=>$("bar").classList.toggle("stuck",!e.isIntersecting)).observe(document.querySelector("header.hero"));$("closeCart").onclick=$("shade").onclick=()=>openCart(false);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")openCart(false)});
-$("lang").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(b){L=b.dataset.l;ls.set("elephant_dil",L);all()}});
+$("lang").addEventListener("click",e=>{const b=e.target.closest("[data-l]");if(b){L=b.dataset.l;ls.set("elephant_dil",L);all();if(pdId)showP(pdId)}});
 $("q").addEventListener("input",()=>{lim=24;render()});
 $("more").onclick=()=>{lim+=24;render()};
 $("cats").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(b){cat=b.dataset.c;lim=24;render()}});
-$("grid").addEventListener("click",e=>{const b=e.target.closest("[data-id]");if(!b)return;cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;renderCart();render()});
+$("grid").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(!b)return;cart[b.dataset.id]=(cart[b.dataset.id]||0)+1;renderCart();render()});
 $("db").addEventListener("click",e=>{const p=e.target.closest("[data-p]"),m=e.target.closest("[data-m]");if(!p&&!m)return;const id=p?p.dataset.p:m.dataset.m;
  cart[id]=(cart[id]||0)+(p?1:-1);if(cart[id]<=0)delete cart[id];renderCart();render()});
 $("db").addEventListener("change",e=>{if(e.target.name==="tes")sum()});

@@ -19,3 +19,16 @@ Site 3 dosyadan oluşur ve hepsi bu klasörde:
 Şu anki bağlantı claude.ai üzerinde, yalnızca demo içindir. claude.ai Rusya'dan açılmaz. Gerçek site için bu klasördeki dosyaları Rusya'da çalışan herhangi bir statik barındırmaya yükleyin, örneğin Beget, Timeweb, REG.RU hosting ya da Yandex Cloud Object Storage (statik site). Alan adını (.ru) REG.RU veya RU-CENTER'dan alabilirsiniz. Veritabanı ya da sunucu programı gerekmez; dosyaları yüklemek yeterli.
 
 Siparişler sitede saklanmadığı için Rusya'daki veri yerelleştirme kuralı açısından risk düşük, ama gizlilik politikası sayfası ve yasal bilgiler için yayın öncesi bir muhasebeci/hukukçuya danışın.
+
+## Yeni eklenenler (7 Aralık)
+
+- **Mağazalar**: ayarlar.json içindeki `magazalar` listesi. Her mağazanın adı, adresi ve Yandex Haritalar linki ayrı yazılır.
+- **sms_telefon**: SMS ile sipariş alacak cep numarası. Sabit hatta (+7 499…) SMS gitmez; boşsa SMS düğmesi görünmez.
+- **Hakkımızda** metni: `hakkimizda_ru` / `hakkimizda_tr`. **Yorumlar**: `yandex_yorum_linki` (Yandex Haritalar'daki mağaza kartı).
+- **Ürün detayı**: ürüne tıklayınca büyük fotoğraf, ölçü, malzeme, stok ve teslim bilgisi açılır. Ölçü ve malzeme yönetim sayfasından girilir. Her ürünün kendi linki var (…/#urun-30053).
+- **Son X adet**: stok `az_stok_limiti` (varsayılan 3) ve altına inince otomatik yazar. Stok boşsa hiçbir şey yazmaz.
+- **Birlikte alınanlar**: sepette ve ürün detayında aynı kategoriden öneriler. Bir ürüne özel öneri için ürüne `birlikte` alanı eklenebilir (ör. "30053, 30054").
+- **Sıralama**: varsayılan, ucuzdan pahalıya, pahalıdan ucuza, ada göre.
+- **Yasal sayfalar**: politika.html (gizlilik, 152-FZ) ve vozvrat.html (iade ve değişim). Şirket bilgileri ayarlar.json'dan otomatik gelir. Yayından önce bir hukukçuya okutun.
+- **Yandex Metrica**: sayaç numarasını `yandex_metrika_id` alanına yazın, ölçüm başlar.
+- **SEO**: Rusça sayfa başlığı ve açıklaması, robots.txt, sitemap.xml. Site Rus hosting'e taşınınca sitemap.xml ve robots.txt içindeki adres değiştirilmeli.

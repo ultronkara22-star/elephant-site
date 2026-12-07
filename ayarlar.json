@@ -1,30 +1,49 @@
 {
-  "_NASIL": "Bu dosyayi Not Defteri ile acip tirnak icindeki yazilari degistirin. Bir ozelligi kapatmak icin true yerine false yazin. Bos birakilan iletisim kanali sitede gorunmez. Virgul ve tirnaklari silmeyin.",
-
+  "_NASIL": "Bu dosyayi Not Defteri ile acip tirnak icindeki yazilari degistirin. Bir ozelligi kapatmak icin true yerine false yazin. Bos birakilan iletisim kanali sitede gorunmez. Virgul ve tirnaklari silmeyin. magazalar listesine yeni magaza eklenebilir. sms_telefon: SMS ile siparis alacak cep numarasi (sabit hatta SMS gitmez). yandex_metrika_id: Yandex Metrica sayac numarasi. az_stok_limiti: stok bu sayiya inince 'Son X adet' yazar.",
   "dil": "ru",
   "magaza_adi": "Elephant",
   "slogan_ru": "Ассортимент — размером со слона, цены — размером с муравья!",
   "slogan_tr": "Fil kadar çeşit! Karınca kadar fiyata!",
-  "adres": "г. Москва, ул. Примерная, д. 12",
-  "telefon": "+7 900 000-00-00",
+  "adres": "",
+  "telefon": "+7 499 642-57-00",
+  "sms_telefon": "",
   "eposta": "",
-  "calisma_saatleri_ru": "Ежедневно 09:00–21:00",
-  "calisma_saatleri_tr": "Her gün 09:00–21:00",
-  "yandex_harita_linki": "https://yandex.ru/maps/?text=Москва",
-
-  "vk": "elephant_shop",
-  "telegram": "elephant_shop",
+  "calisma_saatleri_ru": "",
+  "calisma_saatleri_tr": "",
+  "yandex_harita_linki": "",
+  "magazalar": [
+    {
+      "ad_ru": "Москва, ТК «Южные ворота»",
+      "ad_tr": "Moskova, Yujnıye Vorota AVM",
+      "adres": "Москва, МКАД 19 км, ТК «Южные ворота», линия Б2, павильон 13; линия У21, павильон 96-93у",
+      "harita": "https://yandex.ru/maps/?text=%D0%A2%D0%9A%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B5%20%D0%B2%D0%BE%D1%80%D0%BE%D1%82%D0%B0%2C%20%D0%9C%D0%9A%D0%90%D0%94%2019%20%D0%BA%D0%BC"
+    },
+    {
+      "ad_ru": "Чехов",
+      "ad_tr": "Çehov",
+      "adres": "Московская обл., г. Чехов, ул. Чехова, д. 20б, 142301",
+      "harita": "https://yandex.ru/maps/?text=%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%2C%20%D1%83%D0%BB.%20%D0%A7%D0%B5%D1%85%D0%BE%D0%B2%D0%B0%2C%2020%D0%B1"
+    }
+  ],
+  "yandex_yorum_linki": "",
+  "vk": "",
+  "telegram": "",
   "max_linki": "",
   "whatsapp": "",
-
+  "instagram": "elephantplast",
   "yasal_bilgi": "ИП Фамилия И. О., ИНН 000000000000, ОГРНИП 000000000000000",
-
-  "one_cikan_kategoriler": ["Банки"],
-
+  "hakkimizda_ru": "Elephant — магазин хозяйственных товаров для дома. Контейнеры и банки, всё для кухни, ванной, уборки, сада и балкона: больше 500 товаров. Наши магазины работают в Москве (ТК «Южные ворота») и в Чехове. Соберите заказ на сайте — мы подготовим его, и вы заберёте его в удобном магазине.",
+  "hakkimizda_tr": "Elephant, ev için hırdavat ve plastik ürünler mağazasıdır. Saklama kutuları ve kavanozlar, mutfak, banyo, temizlik, bahçe ve balkon için 500'den fazla ürün. Mağazalarımız Moskova'da (Yujnıye Vorota AVM) ve Çehov'da. Siparişinizi sitede hazırlayın, biz hazırlayalım, size uygun mağazadan teslim alın.",
+  "hazirlama_suresi_ru": "Заказ будет готов к выдаче в течение 1 рабочего дня, мы позвоним для подтверждения.",
+  "hazirlama_suresi_tr": "Sipariş 1 iş günü içinde teslime hazır olur, onay için sizi arıyoruz.",
+  "az_stok_limiti": 3,
+  "yandex_metrika_id": "",
+  "one_cikan_kategoriler": [
+    "Банки"
+  ],
   "para_birimi": "₽",
   "teslimat_ucreti": 300,
   "ucretsiz_teslimat_alt_limit": 3000,
-
   "ozellikler": {
     "sepet": true,
     "siparis": true,
@@ -37,6 +56,10 @@
     "eve_teslim": false,
     "magazadan_teslim_al": true,
     "dil_secimi": true,
-    "yonetim_baglantisi": true
+    "yonetim_baglantisi": true,
+    "hakkimizda": true,
+    "urun_detay": true,
+    "siralama": true,
+    "oneriler": true
   }
 }
