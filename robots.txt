@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /yonetim.html
+Allow: /
+
+Sitemap: https://ultronkara22-star.github.io/elephant-site/sitemap.xml
