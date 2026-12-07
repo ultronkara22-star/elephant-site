@@ -245,7 +245,7 @@ ru:{contact:"Контакты",cart:"Корзина",intro:"Контейнеры
  consent:"Я согласен(на) на обработку персональных данных для оформления заказа (152-ФЗ)",prep:"Оформить заказ",err:h=>`Укажите имя, корректный телефон${h?", адрес":""} и дайте согласие.`,
  ready:"Заказ готов. Скопируйте текст и отправьте его удобным способом — мы перезвоним для подтверждения.",copy:"Скопировать текст заказа",copied:"Скопировано",copyFail:"Не удалось скопировать",
  viaSms:"Отправить по SMS",viaVk:"Написать в VK",viaTg:"Написать в Telegram",viaMax:"Написать в MAX",viaWa:"Написать в WhatsApp",call:"Или позвоните:",callUs:"Для заказа позвоните нам",
- allProd:"Все товары",cnt:n=>`${n} ${n%10==1&&n%100!=11?"товар":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"товара":"товаров"}`,photoSoon:"Фото скоро",pPickup:"Самовывоз из магазина",pRub:"Цены в рублях",pMany:n=>`Более ${n} товаров`,
+ allProd:"Все товары",cnt:n=>`${n} ${n%10==1&&n%100!=11?"товар":n%10>=2&&n%10<=4&&(n%100<10||n%100>=20)?"товара":"товаров"}`,photoSoon:"Фото скоро",pPickup:"Самовывоз из магазина",pMany:n=>`Более ${n} товаров`,
  msgHi:s=>`Здравствуйте! Хочу сделать заказ в магазине ${s}.`,mName:"Имя",mTel:"Телефон",mDel:"Получение",mAddr:"Адрес",mNote:"Комментарий",
  seoT:"товары для дома: контейнеры, банки, хозтовары",about:"О магазине",reviews:"Отзывы о нас на Яндекс Картах",privacy:"Политика конфиденциальности",returns:"Возврат и обмен",consentL:"обработку персональных данных",
  sortDef:"По умолчанию",sortCheap:"Сначала дешевле",sortExp:"Сначала дороже",sortName:"По названию",low:n=>`Осталось ${n} шт.`,inStock:"В наличии",avail:"Наличие",size:"Размер",mat:"Материал",code:"Артикул",cat:"Категория",getIt:"Получение",pickupAt:"Самовывоз из магазина",rel:"Похожие товары",withThis:"С этим также берут",stores:"Магазины",instagram:"Instagram"},
@@ -257,7 +257,7 @@ tr:{contact:"İletişim",cart:"Sepet",intro:"Saklama kutuları, kavanozlar, mutf
  consent:"Sipariş için kişisel verilerimin işlenmesini kabul ediyorum (152-FZ)",prep:"Siparişi hazırla",err:h=>`Lütfen ad, geçerli telefon${h?", adres":""} girin ve onay kutusunu işaretleyin.`,
  ready:"Sipariş hazır. Metni kopyalayıp size uygun kanaldan gönderin; onay için sizi arayacağız.",copy:"Sipariş metnini kopyala",copied:"Kopyalandı",copyFail:"Kopyalanamadı",
  viaSms:"SMS ile gönder",viaVk:"VK'dan yaz",viaTg:"Telegram'dan yaz",viaMax:"MAX'tan yaz",viaWa:"WhatsApp'tan yaz",call:"Ya da arayın:",callUs:"Sipariş için bizi arayın",
- allProd:"Tüm ürünler",cnt:n=>`${n} ürün`,photoSoon:"Fotoğraf yakında",pPickup:"Mağazadan teslim",pRub:"Fiyatlar ruble",pMany:n=>`${n}+ çeşit ürün`,
+ allProd:"Tüm ürünler",cnt:n=>`${n} ürün`,photoSoon:"Fotoğraf yakında",pPickup:"Mağazadan teslim",pMany:n=>`${n}+ çeşit ürün`,
  msgHi:s=>`Merhaba, ${s} mağazasından sipariş vermek istiyorum.`,mName:"Ad",mTel:"Telefon",mDel:"Teslimat",mAddr:"Adres",mNote:"Not",
  seoT:"ev eşyaları: saklama kutuları, kavanozlar",about:"Hakkımızda",reviews:"Yandex Haritalar'daki yorumlarımız",privacy:"Gizlilik politikası",returns:"İade ve değişim",consentL:"kişisel verilerimin işlenmesini",
  sortDef:"Varsayılan",sortCheap:"Önce ucuz",sortExp:"Önce pahalı",sortName:"Ada göre",low:n=>`Son ${n} adet`,inStock:"Stokta var",avail:"Stok",size:"Ölçü",mat:"Malzeme",code:"Kod",cat:"Kategori",getIt:"Teslim",pickupAt:"Mağazadan teslim",rel:"Benzer ürünler",withThis:"Bununla birlikte alınanlar",stores:"Mağazalar",instagram:"Instagram"}};
@@ -316,7 +316,7 @@ const rv=S.yandex_yorum_linki||"";$("revBtn").classList.toggle("hide",!/^https:\
  if(S.eposta)cg.push(`<div><b>${T("email")}</b>${esc(S.eposta)}</div>`);
  $("facts").innerHTML=facts.map(f=>`<span>${f}</span>`).join("");
  const n50=Math.floor(P.length/50)*50;
- $("perks").innerHTML=[F("magazadan_teslim_al")&&!F("eve_teslim")&&T("pPickup"),n50>=50&&T("pMany")(n50),(S.para_birimi||"₽")==="₽"&&T("pRub")].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join("");
+ $("perks").innerHTML=[F("magazadan_teslim_al")&&!F("eve_teslim")&&T("pPickup"),n50>=50&&T("pMany")(n50)].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join("");
  $("cg").innerHTML=cg.join("")||`<div>${T("noContact")}</div>`;
  $("iletisim").classList.toggle("hide",!cg.length);$("callTop").classList.toggle("hide",!cg.length);
  $("q").classList.toggle("hide",!F("arama"));$("cats").classList.toggle("hide",!F("kategoriler"));
